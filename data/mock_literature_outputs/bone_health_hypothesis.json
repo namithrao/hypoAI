@@ -1,0 +1,122 @@
+{
+  "variables": [
+    {
+      "name": "bone_mineral_density",
+      "type": "continuous",
+      "distribution": "normal",
+      "range": {
+        "mean": 0.9,
+        "sd": 0.15,
+        "min": 0.5,
+        "max": 1.4
+      },
+      "units": "g/cm²"
+    },
+    {
+      "name": "age",
+      "type": "continuous",
+      "distribution": "normal",
+      "range": {
+        "mean": 65,
+        "sd": 10,
+        "min": 50,
+        "max": 90
+      },
+      "units": "years"
+    },
+    {
+      "name": "sex",
+      "type": "categorical",
+      "distribution": "categorical",
+      "range": null,
+      "units": null
+    },
+    {
+      "name": "weight",
+      "type": "continuous",
+      "distribution": "normal",
+      "range": {
+        "mean": 75,
+        "sd": 15,
+        "min": 45,
+        "max": 120
+      },
+      "units": "kg"
+    },
+    {
+      "name": "calcium_intake",
+      "type": "continuous",
+      "distribution": "lognormal",
+      "range": {
+        "mean": 800,
+        "sd": 300,
+        "min": 200,
+        "max": 2000
+      },
+      "units": "mg/day"
+    },
+    {
+      "name": "vitamin_d",
+      "type": "continuous",
+      "distribution": "lognormal",
+      "range": {
+        "mean": 25,
+        "sd": 10,
+        "min": 5,
+        "max": 80
+      },
+      "units": "ng/mL"
+    },
+    {
+      "name": "fracture_history",
+      "type": "binary",
+      "distribution": "binomial",
+      "range": {
+        "mean": 0.15,
+        "sd": null,
+        "min": 0,
+        "max": 1
+      },
+      "units": null
+    }
+  ],
+  "correlations": [
+    {
+      "var1": "bone_mineral_density",
+      "var2": "fracture_history",
+      "correlation": -0.35
+    },
+    {
+      "var1": "age",
+      "var2": "bone_mineral_density",
+      "correlation": -0.25
+    },
+    {
+      "var1": "age",
+      "var2": "fracture_history",
+      "correlation": 0.30
+    },
+    {
+      "var1": "weight",
+      "var2": "bone_mineral_density",
+      "correlation": 0.20
+    },
+    {
+      "var1": "calcium_intake",
+      "var2": "bone_mineral_density",
+      "correlation": 0.15
+    },
+    {
+      "var1": "vitamin_d",
+      "var2": "bone_mineral_density",
+      "correlation": 0.18
+    },
+    {
+      "var1": "sex",
+      "var2": "bone_mineral_density",
+      "correlation": 0.22
+    }
+  ],
+  "hypothesis": "Does low bone mineral density (BMD) predict fracture risk in adults over 50?",
+  "source": "mock_literature_discovery"
+}
